@@ -1,4 +1,4 @@
-export function readCameraState(viewer) {
+export function captureCameraState(viewer) {
   const camera = viewer.camera;
   const frustum = camera.frustum;
 
