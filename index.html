@@ -24,6 +24,19 @@
     <script>
       const viewer = new Cesium.Viewer("cesiumContainer");
       window.viewer = viewer;
+
+      const camera = viewer.camera;
+
+      console.log("position", {
+        x: camera.positionWC.x,
+        y: camera.positionWC.y,
+        z: camera.positionWC.z,
+      });
+
+      console.log("heading", camera.heading);
+      console.log("pitch", camera.pitch);
+      console.log("roll", camera.roll);
+      console.log("fovy", camera.frustum.fovy);
     </script>
   </body>
 </html>

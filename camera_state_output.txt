@@ -1,0 +1,24 @@
+DD-002 Camera State Output
+==========================
+
+Initial Camera State (at page load):
+{
+  "position": {
+    "x": 2270548.235590341,
+    "y": -17246526.098626178,
+    "z": 12226003.615090275
+  },
+  "heading": 6.283185307179586,
+  "pitch": -1.569052945251371,
+  "roll": 0,
+  "fovy": 0.9211424077555819
+}
+
+Notes:
+- position: World coordinates of the camera (x, y, z in meters)
+- heading: Camera heading angle in radians (0-2π)
+- pitch: Camera pitch angle in radians (-π/2 to π/2)
+- roll: Camera roll angle in radians (0 in initial state)
+- fovy: Field of view angle in radians (vertical)
+
+Status: ✅ Camera state successfully retrieved and logged to console
