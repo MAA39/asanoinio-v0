@@ -6,7 +6,7 @@ export function mountDebugPanel(container) {
   title.textContent = "Camera State";
 
   const pre = document.createElement("pre");
-  pre.textContent = "Press \"Read Camera State\"";
+  pre.textContent = "No shot captured yet. Press \"Capture Current Shot\".";
 
   panel.appendChild(title);
   panel.appendChild(pre);

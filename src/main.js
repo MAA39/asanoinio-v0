@@ -4,23 +4,40 @@ import { formatCameraState } from "./camera/formatCameraState.js";
 import { mountToolbar } from "./ui/mountToolbar.js";
 import { mountDebugPanel } from "./ui/mountDebugPanel.js";
 
-const viewer = createViewer("cesiumContainer");
-const overlay = document.getElementById("appOverlay");
-
-const debugPanel = mountDebugPanel(overlay);
-
-function handleReadCameraState() {
-  const state = readCameraState(viewer);
-  const text = formatCameraState(state);
-
-  console.log("cameraState", state);
-  debugPanel.setText(text);
-}
-
-mountToolbar({
-  container: overlay,
-  onRead: handleReadCameraState,
+console.log("[boot] main.js loaded", {
+  hasCesium: !!window.Cesium,
 });
 
-window.viewer = viewer;
-window.readCameraState = () => readCameraState(viewer);
+try {
+  const viewer = createViewer("cesiumContainer");
+  console.log("[boot] viewer created");
+
+  const overlay = document.getElementById("appOverlay");
+  if (!overlay) {
+    throw new Error("#appOverlay not found");
+  }
+  console.log("[boot] overlay found");
+
+  const debugPanel = mountDebugPanel(overlay);
+  console.log("[boot] debug panel mounted");
+
+  function handleReadCameraState() {
+    const state = readCameraState(viewer);
+    const text = formatCameraState(state);
+
+    console.log("[boot] cameraState", state);
+    debugPanel.setText(text);
+  }
+
+  mountToolbar({
+    container: overlay,
+    onRead: handleReadCameraState,
+  });
+  console.log("[boot] toolbar mounted");
+
+  window.viewer = viewer;
+  window.readCameraState = () => readCameraState(viewer);
+  console.log("[boot] complete");
+} catch (error) {
+  console.error("[boot] failed", error);
+}
