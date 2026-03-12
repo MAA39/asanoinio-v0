@@ -1,5 +1,5 @@
 import { createViewer } from "./app/createViewer.js";
-import { readCameraState } from "./camera/readCameraState.js";
+import { captureCameraState } from "./camera/captureCameraState.js";
 import { formatCameraState } from "./camera/formatCameraState.js";
 import { mountToolbar } from "./ui/mountToolbar.js";
 import { mountDebugPanel } from "./ui/mountDebugPanel.js";
@@ -22,7 +22,7 @@ try {
   console.log("[boot] debug panel mounted");
 
   function handleReadCameraState() {
-    const state = readCameraState(viewer);
+    const state = captureCameraState(viewer);
     const text = formatCameraState(state);
 
     console.log("[boot] cameraState", state);
@@ -36,7 +36,7 @@ try {
   console.log("[boot] toolbar mounted");
 
   window.viewer = viewer;
-  window.readCameraState = () => readCameraState(viewer);
+  window.captureCameraState = () => captureCameraState(viewer);
   console.log("[boot] complete");
 } catch (error) {
   console.error("[boot] failed", error);
